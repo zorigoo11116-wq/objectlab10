@@ -1,0 +1,8 @@
+No  Ner             Dugaar      Kurs  Golch
+1   Anna        88990000    4     2.10
+2   Enkhjin     25B1NUM0105 4     3.65
+3   Bilguun     25B1NUM0103 3     2.90
+4   Tami        91899908    2     3.70
+5   Temuulen    25B1NUM0101 2     3.40
+6   Anu         25B1NUM0102 1     3.85
+7   Saruul      25B1NUM0104 1     3.10

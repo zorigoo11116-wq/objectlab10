@@ -1,0 +1,4 @@
+- cin бол istream — гараас уншина.
+- fin (ifstream) бол istream — файлаас уншина.
+- cout бол ostream — дэлгэц рүү гаргана.
+- f1 (ofstream) бол ostream — файл руу бичнэ.
