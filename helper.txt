@@ -1,4 +1,118 @@
-- cin бол istream — гараас уншина.
-- fin (ifstream) бол istream — файлаас уншина.
-- cout бол ostream — дэлгэц рүү гаргана.
-- f1 (ofstream) бол ostream — файл руу бичнэ.
+﻿
+
+---------------------
+ios_base
+└── basic_ios
+    ├── istream  ──> ifstream
+    └── ostream  ──> ofstream
+
+istream + ostream ──> iostream ──> fstream
+
+ifstream нь istream-ээс, ofstream нь ostream-ээс удамшина.
+iostream нь istream болон ostream-ийн боломжуудыг хоёуланг ашигладаг;
+fstream нь iostream-ээс удамшина.
+
+ҮНДСЭН ТӨРЛҮҮД
+--------------
+istream   — ерөнхий унших урсгал. Жишээ: cin
+ostream   — ерөнхий бичих урсгал. Жишээ: cout
+ifstream  — файлаас унших урсгал
+ofstream  — файлд бичих урсгал
+fstream   — файлаас унших, файлд бичих урсгал
+
+cin нь istream-ийн, харин cout нь ostream-ийн бэлэн объект юм.
+
+ЖИШЭЭ 1: ГАРААС УНШИЖ, ДЭЛГЭЦЭД БИЧИХ
+--------------------------------------
+#include <iostream>
+using namespace std;
+
+int main() {
+    string name;
+    cin >> name;                  // гараас уншина
+    cout << name << endl;         // дэлгэцэд бичнэ
+}
+
+ЖИШЭЭ 2: ФАЙЛААС УНШИХ
+----------------------
+#include <fstream>
+using namespace std;
+
+ifstream fin("oyutnuud.txt");    // файл нээж уншина
+string name;
+fin >> name;
+fin.close();
+
+ЖИШЭЭ 3: ФАЙЛД БИЧИХ
+---------------------
+#include <fstream>
+using namespace std;
+
+ofstream fout("result.txt");    // файл нээж бичнэ
+fout << "Sain baina uu!" << endl;
+fout.close();
+
+ofstream нь ижил нэртэй файл өмнө нь байвал агуулгыг нь шинээр бичдэг.
+Нэмж бичихдээ ios::app горим ашиглана:
+
+ofstream fout("result.txt", ios::app);
+
+ЖИШЭЭ 4: НЭГ ФУНКЦЭЭР ДЭЛГЭЦЭД ЭСВЭЛ ФАЙЛД БИЧИХ
+--------------------------------------------------
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+void printMessage(ostream& out) {
+    out << "Sain baina uu!" << endl;
+}
+
+int main() {
+    printMessage(cout);           // out нь дэлгэцийг заана
+
+    ofstream fout("result.txt");
+    printMessage(fout);           // out нь файлыг заана
+}
+
+ostream& out гэдэг нь бичих урсгалыг лавлагаагаар авч байна.
+cout өгвөл дэлгэцэд, ofstream объект өгвөл файлд бичнэ.
+
+ЖИШЭЭ 5: НЭГ ФУНКЦЭЭР ГАРААС ЭСВЭЛ ФАЙЛААС УНШИХ
+-------------------------------------------------
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+void readName(istream& in) {
+    string name;
+    in >> name;
+    cout << "Ner: " << name << endl;
+}
+
+int main() {
+    readName(cin);                // in нь гараас уншина
+
+    ifstream fin("oyutnuud.txt");
+    readName(fin);                // in нь файлаас уншина
+}
+
+istream& in гэдэг нь унших урсгалыг лавлагаагаар авч байна.
+cin өгвөл гараас, ifstream объект өгвөл файлаас уншина.
+
+ТЕКСТЭН ХУВЬСАГЧТАЙ АЖИЛЛАХ НЭМЭЛТ УРСГАЛУУД
+---------------------------------------------
+stringstream   — текстээс уншиж, текстэд бичиж болно
+istringstream — текстээс уншина
+ostringstream — текстэд бичнэ
+
+Эдгээрийг ашиглахдаа #include <sstream> гэж оруулна.
+
+ЭНГИЙНЭЭР ТОГТООХ НЬ
+---------------------
+i = input  — унших
+o = output — бичих
+ f = file   — файл
+
+ifstream  — файлаас уншина
+ofstream  — файлд бичнэ
+fstream   — файлаас уншиж, файлд бичsнэ
